@@ -1,8 +1,6 @@
 {
-  "name": "DermaClinic Simulator",
-  "description": "An interactive clinical dermatology simulation game featuring 100+ patient cases across diverse skin tones, virtual dermoscopy, diagnostic lab testing, and evidence-based management.",
-  "requestFramePermissions": ["camera"],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
+    "name": "SKINVERSE",
+    "description": "AI-assisted skincare education prototype for routine building, ingredient review, and progress tracking. Not a medical diagnostic tool.",
+    "requestFramePermissions": ["camera"],
+    "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
