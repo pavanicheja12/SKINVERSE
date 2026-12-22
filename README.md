@@ -1,36 +1,86 @@
 # SKINVERSE
 
-AI-assisted skincare education and routine-tracking prototype. It is not a medical diagnostic tool and does not replace professional care.
+**An AI-assisted skincare education and routine-tracking prototype.**
 
-## What it includes
+![React](https://img.shields.io/badge/React-191919?style=flat-square&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Express](https://img.shields.io/badge/Express-191919?style=flat-square&logo=express&logoColor=white)
 
-- Skin-profile onboarding and a personal dashboard.
-- Optional photo- or symptom-based skin analysis, with consent required before submitted photos are processed.
-- Product ingredient review from pasted text or a label image.
-- Routine planning, progress journaling, an ingredient reference, and educational guides.
-- A skincare guidance chat with clear medical-care limitations.
+> SKINVERSE is an educational prototype, not a medical diagnostic tool. AI-generated suggestions require human judgment and do not replace qualified professional care.
 
-AI-generated suggestions can be inaccurate. Do not rely on them to diagnose or treat a condition; seek a qualified clinician for medical concerns. Photo analysis sends submitted images to the configured Gemini API. The server accepts JPEG, PNG, or WebP images, up to three images per analysis, and rejects image submission without explicit consent.
+## PROJECT OVERVIEW
 
-## Stack
+SKINVERSE explores a skincare-learning experience around skin profiles, ingredient review, routine planning, progress tracking, education, and optional AI-assisted guidance.
 
-React, TypeScript, Vite, Express, and the Google GenAI SDK. The Express server provides the `/api` endpoints and serves the Vite app in development and the built app in production. Profile and activity state are maintained by the client-side app; this repository does not document a production account or cloud-sync service.
+**Status:** Prototype
+**Primary direction:** Product design, AI-assisted UX, frontend development
 
-## Run locally
+## DESIGN / PRODUCT THINKING
 
-Requires Node.js and npm.
+The product is designed around consent and clarity:
+
+- Skin onboarding establishes a personal context.
+- Ingredient review helps users understand pasted or photographed labels.
+- Routine planning separates recommendations from medical conclusions.
+- Progress tracking creates a visible record of user observations.
+- Educational guidance explicitly avoids diagnosis and treatment claims.
+
+Photo submissions require explicit consent. The server supports JPEG, PNG, and WebP image analysis with a configured limit of three images.
+
+## FEATURES
+
+### Implemented
+
+- Skin-profile onboarding and dashboard.
+- Optional photo- or symptom-based skin analysis.
+- Pasted-text or label-image ingredient review.
+- Routine builder and progress journal.
+- Ingredient reference and education library.
+- Skincare guidance chat with medical-care limitations.
+
+### Requires configuration
+
+- Live AI features require `GEMINI_API_KEY`.
+- Without a key, AI-backed endpoints return an explicit configuration error.
+
+## TECHNOLOGY
+
+| Area | Technology |
+|---|---|
+| Frontend | React, TypeScript, Vite |
+| Backend | Express, TypeScript execution via `tsx` |
+| AI | Google GenAI SDK |
+| Persistence | Client-side app state |
+
+The Express server provides `/api` endpoints and serves Vite in development and the built application in production.
+
+## ARCHITECTURE
+
+```mermaid
+sequenceDiagram
+  participant U as User
+  participant V as React Interface
+  participant E as Express API
+  participant G as Google GenAI
+  U->>V: Submit consented text or image
+  V->>E: Send request
+  E->>G: Request AI analysis
+  G-->>E: Generated result
+  E-->>V: Educational response
+  V-->>U: Show result with limitations
+```
+
+## INSTALLATION
 
 ```sh
 npm install
-```
-
-Copy `.env.example` to `.env` and set `GEMINI_API_KEY` to a Gemini API key for live AI features. Keep `.env` private and never commit real credentials. Without a configured key, AI-backed endpoints return an explicit configuration error; local educational content remains available.
-
-```sh
+cp .env.example .env
 npm run dev
 ```
 
-The development server starts through `tsx server.ts` (default port `3000`). Useful checks:
+Set `GEMINI_API_KEY` in `.env`. Never commit real credentials.
+
+Validation:
 
 ```sh
 npm run lint
@@ -38,10 +88,19 @@ npm run build
 npm run preview
 ```
 
-`npm run lint` runs the TypeScript no-emit check. `npm run build` creates the Vite production bundle.
+## PROJECT STATUS
 
-## Current limitations
+**Prototype**
 
-- This is a prototype; no production deployment, user study, or clinical validation is claimed.
-- AI output depends on the configured Gemini model/API and must be treated as uncertain educational content.
-- No account system or server-side user-data persistence is described in the current app.
+There is no claimed clinical validation, production deployment, account system, or server-side user-data persistence in this repository.
+
+## LEARNINGS AND FUTURE IMPROVEMENTS
+
+- Make uncertainty and consent visible in AI-assisted flows.
+- Separate educational content from personalized interpretation.
+- Add safer validation and testing for image and text outputs.
+- Add clearly scoped account and privacy decisions before any production use.
+
+## CREDITS AND LICENSE
+
+Uses the Google GenAI SDK and the React/Vite/Express ecosystem. No repository license is currently present. Third-party assets and dependencies retain their original licenses.
